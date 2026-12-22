@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rajeel Ahmad Ansari, software engineer at Dylog.ai. Research on retrieval, language-model evaluation, and tool use.">
+  <meta name="description" content="Rajeel Ahmad Ansari, AI engineer and independent researcher. Research on retrieval, language-model evaluation, and tool use.">
   <meta name="theme-color" content="#fcfbf8">
   <title>Rajeel Ahmad Ansari</title>
   <link rel="stylesheet" href="site.css?v=profile-2">
@@ -25,6 +25,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="research/">Research</a>
         <a href="#experience">Experience</a>
+        <a href="#service">Service</a>
         <a href="#about">About</a>
         <a href="cv.pdf" class="cv-nav">CV <span class="file-type">PDF</span></a>
       </nav>
@@ -34,10 +35,10 @@
   <main id="main" class="wrap">
     <section class="profile" aria-labelledby="name">
       <h1 id="name">Rajeel Ahmad Ansari</h1>
-      <p class="profile-role">Software Engineer at Dylog.ai · Independent Researcher</p>
+      <p class="profile-role">AI Engineer · Independent Researcher</p>
       <p class="intro">I study how language models respond when the information they’re given is incomplete or misleading. A model might answer confidently on thin evidence, pick an unsupported match from a list of plausible options, or ask to verify a tool result it would otherwise accept. I design evaluations to see how those decisions change when the information a model receives changes.</p>
       <p class="intro">My first-author paper on uncertainty in retrieval-augmented generation was accepted for an oral presentation at <strong>ICNLSP 2026</strong> and published in the <strong>ACL Anthology</strong>. My research has also been accepted at workshops at <strong>NeurIPS</strong>, <strong>COLM</strong>, <strong>EMNLP</strong>, and <strong>KDD</strong>.</p>
-      <p class="intro">At Dylog.ai, I build backend services and bring machine learning into production.</p>
+      <p class="intro">My engineering work at Dylog.ai focused on production search, retrieval, forecasting, and automated document processing.</p>
       <p class="intro">If you’re working on search or language model evaluation, I’d love to hear what you’re building.</p>
       <ul class="profile-links links" aria-label="Contact and profiles">
         <li><a href="mailto:rajeelansari@gmail.com">Email</a></li>
@@ -55,7 +56,7 @@
         <article class="study">
           <h3><a href="research/rag-uncertainty/index.html">When Does Uncertainty Measure RAG Hallucination Risk?</a></h3>
           <p class="meta">ICNLSP 2026 · Oral presentation</p>
-          <p>Perplexity scored 0.81–0.91 AUROC at detecting unsupported edits in a length-matched test. With only one retrieved passage, it fell below chance for Gemma on HotpotQA and Qwen on SQuAD.</p>
+          <p>Perplexity reached 0.81–0.91 AUROC at detecting unsupported edits in a length-matched test, but fell below chance in two single-passage retrieval settings. Adding a second passage restored the signal, and combining semantic drift with uncertainty reduced mean expected calibration error from 0.072 to 0.035.</p>
           <p class="related">Related versions at AIMS (COLM), GroundLM (EMNLP), and SeT-LLM (KDD).</p>
           <a class="source-link" href="https://aclanthology.org/2026.icnlsp-1.6/">ACL Anthology</a>
         </article>
@@ -68,7 +69,7 @@
         <article class="study">
           <h3><a href="research/tool-output-trust/index.html">When Agents Trust the Wrong Tool Output</a></h3>
           <p class="meta">NeurIPS 2026 workshops · IAB and MusIML</p>
-          <p>Under two prompts, changing only the displayed URL host reduced acceptance of false values about the correct entity from 4–5 of 19 to zero for GPT-5.4 mini. Deferrals on reliable outputs rose from 1 of 50 to 30–33 of 50.</p>
+          <p>GPT-5.4 mini and Gemini 2.5 Flash each accepted 11 of 19 false values about the correct entity; Gemini 3.1 Pro accepted 3 of 19. Under two cautious prompts, a URL-host ablation eliminated GPT-5.4 mini’s unsafe accepts but raised verification requests on reliable outputs from 1 of 50 to 30–33 of 50.</p>
           <a class="source-link" href="https://openreview.net/forum?id=Noe4aYx9A2">IAB paper on OpenReview</a>
         </article>
       </div>
@@ -79,12 +80,12 @@
       <div class="entries">
         <h3 class="company">Dylog.ai <span class="meta">· Remote</span></h3>
         <dl class="roles">
-          <div><dt>Software Engineer</dt><dd>August 2025 – Present</dd></div>
-          <div><dt>Software Engineering Intern</dt><dd>February 2025 – July 2025</dd></div>
+          <div><dt>AI Engineer</dt><dd>August 2025 – Present</dd></div>
+          <div><dt>Software Development Engineering Intern</dt><dd>February 2025 – July 2025</dd></div>
         </dl>
         <article class="work-row">
           <h3>Search ranking and part-number lookup</h3>
-          <p>Tuned BM25 and field boosts in an Elasticsearch search engine for industrial catalogs, raising the rank-1 exact-match rate from 76% to 91% on labeled natural-language customer queries. Built the exact part-number lookup path, cutting p95 end-to-end latency from 160 ms to 105 ms.</p>
+          <p>Tuned BM25 field boosts in Elasticsearch for industrial catalogs spanning 2.1 million parts, raising the rank-1 exact-match rate from 76% to 91% on labeled customer queries. Added a dedicated part-number lookup path, cutting p95 end-to-end latency from 160 ms to 105 ms.</p>
         </article>
         <article class="work-row">
           <h3>Search regression testing</h3>
@@ -92,15 +93,31 @@
         </article>
         <article class="work-row">
           <h3>Brand retrieval</h3>
-          <p>Built a dense retriever that finds candidate brands for industrial product searches. Using an ONNX-exported encoder, it matched ColBERT's 96% Recall@5 on labeled queries while cutting p95 retrieval latency from 60 ms to 25 ms.</p>
+          <p>Replaced ColBERT with an ONNX-optimized dense retriever serving 100,000 brand lookups per month in production. It matched ColBERT’s 96% Recall@5 on labeled queries while reducing p95 brand-retrieval latency from 60 ms to 25 ms.</p>
+        </article>
+        <article class="work-row">
+          <h3>Product classification</h3>
+          <p>Designed and deployed an API that mapped 36,000 SKUs to a catalog taxonomy, achieving 94% top-1 accuracy on 1,000 held-out, manually labeled SKUs. The share of sales revenue tied to a product category rose from 73% to 84%, supporting category reports used for pricing and campaign planning.</p>
         </article>
         <article class="work-row">
           <h3>Seasonal campaign recommendations</h3>
-          <p>Built a seasonal promotion engine using four years of ERP order history from four industrial distributors (16M+ order lines). Used zero-shot Chronos-2 to forecast weekly invoice counts 52 weeks ahead for 950+ product categories and about 8,000 SKUs. The engine ranks promotion windows using forecast demand and prior-year patterns, then recommends products and brands for each campaign. In historical backtests, it achieved <strong>79.2% campaign-timing selection accuracy</strong> versus 68.0% for the strongest baseline.</p>
+          <p>Built and deployed a Chronos-2 recommender using four years of ERP history across four distributors (16M+ order lines). It forecasts weekly invoice counts to rank products and suggest seasonal campaign windows. In production, it predicted the peak invoice week within one week for <strong>89% of 240 product-season pairs</strong>, compared with 77% for a prior-year baseline. The sales team uses the forecasts to begin campaign planning two weeks earlier for 10+ customers.</p>
         </article>
         <article class="work-row">
-          <h3>Document and email extraction</h3>
-          <p>Built APIs that turn invoices and purchasing emails into structured order data, with configurable model fallbacks for document extraction and parallel processing for email attachments.</p>
+          <h3>RFQ and invoice automation</h3>
+          <p>During my internship, I designed and deployed two FastAPI services that extract structured product line items from RFQs and invoices using PDF parsing, OCR, vision-model fallbacks, and LLM-based email extraction. With parallel attachment processing and file-level fault isolation, they handle 35,000 cases per month, with fewer than 2% requiring manual entry, saving an estimated 1,700 staff-hours monthly.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="service" class="band" aria-labelledby="service-title">
+      <h2 id="service-title">Academic Service</h2>
+      <div class="entries">
+        <article class="work-row">
+          <h3>Peer Reviewer</h3>
+          <p><strong>NeurIPS 2026:</strong> VLM4RWD (Grounded and Faithful Vision-Language Models for Real-World Deployment).</p>
+          <p><strong>EMNLP 2026:</strong> GroundLM (Grounding Language Models: Learning Faithfully and Efficiently), REALM (Workshop for Research on Agent Language Models), and WNUT (Workshop on Natural User-generated Text).</p>
+          <p>Reviewed 9+ research submissions on LLM grounding, agent memory systems, and vision-language model reliability, assessing evaluation metrics, baseline comparisons, and experimental controls.</p>
         </article>
       </div>
     </section>
@@ -108,7 +125,7 @@
     <section id="about" class="band" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
       <div class="entries">
-        <p>I studied computer science with a specialization in AI and machine learning at SRM Institute of Science and Technology.</p>
+        <p>I earned my B.Tech in Computer Science with a specialization in AI and machine learning at SRM Institute of Science and Technology (2021–2025).</p>
         <p>I want to build AI systems that help people make decisions with incomplete information. When a system recommends an option, I want it to show which assumptions drive the recommendation and what would make a different option better.</p>
         <a class="source-link" href="cv.pdf">Download CV <span class="file-type">PDF</span></a>
       </div>

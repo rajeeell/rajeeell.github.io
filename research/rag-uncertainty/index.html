@@ -11,6 +11,7 @@
 <nav class="nav" aria-label="Main navigation">
 <a href="../" aria-current="true">Research</a>
 <a href="../../index.html#experience">Experience</a>
+<a href="../../index.html#service">Service</a>
 <a href="../../index.html#about">About</a>
 <a href="../../cv.pdf" class="cv-nav">CV <span class="file-type">PDF</span></a>
 </nav></div></header>
@@ -21,7 +22,7 @@
 <p class="credit">Rajeel Ahmad Ansari and Tautik Agrahari · ICNLSP 2026 oral presentation</p>
 <div class="paper-actions"><a href="https://aclanthology.org/2026.icnlsp-1.6/" class="action">Read on ACL Anthology ↗</a></div>
 </div>
-<div class="article-body"><div class="prose"><section><h2>The controlled test</h2><p>Across four models and two datasets, HotpotQA and SQuAD, we compared supported answers with answers containing targeted unsupported edits. We matched answer lengths to reduce the chance that the detector was picking up on length.</p><p>Sequence-level perplexity reached <strong>0.81–0.91 AUROC</strong> in that setting. The numbers describe the controlled edit experiment.</p></section><section><h2>What one passage changed</h2><p>A separate experiment reduced retrieval to a single passage. In two model–dataset combinations, the perplexity signal reversed, with AUROC falling below 0.50. The figure shows those settings.</p><p>The result changes how I would use uncertainty in an evaluation. Retrieval depth and evidence quality belong in the test design because the score can behave differently when retrieval is sparse.</p></section></div><aside class="article-aside" aria-label="Results and publication details"><figure class="folio" aria-labelledby="rag-figure-title">
+<div class="article-body"><div class="prose"><section><h2>The controlled test</h2><p>Across four models and two datasets, HotpotQA and SQuAD, we compared supported answers with answers containing targeted unsupported edits. We matched answer lengths to reduce the chance that the detector was picking up on length.</p><p>Sequence-level perplexity reached <strong>0.81–0.91 AUROC</strong> in that setting. The numbers describe the controlled edit experiment.</p></section><section><h2>What one passage changed</h2><p>A separate experiment reduced retrieval to a single passage. In two model–dataset combinations, the perplexity signal reversed, with AUROC falling below 0.50. The figure shows those settings.</p><p>Adding a second retrieved passage restored the detection signal in those two settings. Combining semantic drift and uncertainty reduced mean expected calibration error from <strong>0.072 to 0.035</strong>.</p><p>The result changes how I would use uncertainty in an evaluation. Retrieval depth and evidence quality belong in the test design because the score can behave differently when retrieval is sparse.</p></section></div><aside class="article-aside" aria-label="Results and publication details"><figure class="folio" aria-labelledby="rag-figure-title">
 <p class="eyebrow">From the ICNLSP paper</p>
 <h2 id="rag-figure-title">One retrieved passage</h2>
 <div class="chart" aria-label="Perplexity AUROC by model and dataset">
