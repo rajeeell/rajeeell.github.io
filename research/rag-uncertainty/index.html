@@ -4,7 +4,30 @@
 <meta name="description" content="Perplexity reached 0.81–0.91 AUROC on length-matched edits. With only one retrieved passage, its performance could fall below chance.">
 <meta name="theme-color" content="#fcfbf8">
 <title>When Does Uncertainty Measure RAG Hallucination Risk? | Rajeel Ahmad Ansari</title>
-<link rel="stylesheet" href="../../site.css?v=lightbox-1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../../site.css?v=cite-1">
+<script src="../../bibtex.js?v=1" defer></script>
+<link rel="canonical" href="https://rajeeell.github.io/research/rag-uncertainty/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When Does Uncertainty Measure RAG Hallucination Risk?">
+<meta property="og:description" content="Perplexity reached 0.81–0.91 AUROC on length-matched edits. With only one retrieved passage, its performance could fall below chance.">
+<meta property="og:url" content="https://rajeeell.github.io/research/rag-uncertainty/">
+<meta property="og:image" content="https://rajeeell.github.io/research/share/rag-uncertainty.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When Does Uncertainty Measure RAG Hallucination Risk?. ICNLSP 2026 oral presentation, with a figure from the paper.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="When Does Uncertainty Measure RAG Hallucination Risk?">
+<meta name="citation_author" content="Ansari, Rajeel Ahmad">
+<meta name="citation_author" content="Agrahari, Tautik">
+<meta name="citation_publication_date" content="2026/09">
+<meta name="citation_conference_title" content="Proceedings of the 9th International Conference on Natural Language and Speech Processing (ICNLSP 2026)">
+<meta name="citation_firstpage" content="53">
+<meta name="citation_lastpage" content="58">
+<meta name="citation_pdf_url" content="https://aclanthology.org/2026.icnlsp-1.6.pdf">
 <script src="../../lightbox.js?v=1" defer></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -21,7 +44,7 @@
 <h1>When Does Uncertainty Measure RAG Hallucination Risk?</h1>
 <p class="standfirst">Perplexity reached 0.81–0.91 AUROC on length-matched edits. With only one retrieved passage, its performance could fall below chance.</p>
 <p class="credit">Rajeel Ahmad Ansari and Tautik Agrahari · ICNLSP 2026 oral presentation</p>
-<div class="paper-actions"><a href="https://aclanthology.org/2026.icnlsp-1.6/" class="action">Read on ACL Anthology ↗</a></div>
+<div class="paper-actions"><a href="https://aclanthology.org/2026.icnlsp-1.6/" class="action">Read on ACL Anthology ↗</a><a href="../bib/rag-uncertainty.bib" class="copy-bib">Copy BibTeX</a></div>
 </div>
 <div class="article-body"><div class="prose"><section><h2>The controlled test</h2><p>Across four models and two datasets, HotpotQA and SQuAD, we compared supported answers with answers containing targeted unsupported edits. We matched answer lengths to reduce the chance that the detector was picking up on length.</p><p>Sequence-level perplexity reached <strong>0.81–0.91 AUROC</strong> in that setting. The numbers describe the controlled edit experiment.</p><p>Combining semantic drift and uncertainty reduced mean expected calibration error from <strong>0.072 to 0.035</strong>.</p></section><section><h2>What one passage changed</h2><p>A separate experiment reduced retrieval to a single passage. In two model–dataset combinations, the perplexity signal reversed, with AUROC falling below 0.50. The figure shows those settings.</p><p>Adding a second retrieved passage restored the detection signal in those two settings.</p>
 <figure class="article-figure">
@@ -39,4 +62,4 @@
 <figcaption>Perplexity fell below chance in these two single-passage settings. <a href="https://aclanthology.org/2026.icnlsp-1.6.pdf">Paper, §3.2</a></figcaption>
 </figure><div class="publication"><strong>When Does Uncertainty Measure RAG Hallucination Risk?</strong><p>ICNLSP 2026 · Archival proceedings, pp. 53–58</p><a href="https://aclanthology.org/2026.icnlsp-1.6/" class="quiet-link">ACL Anthology ↗</a></div><div class="publication"><strong>Related workshop papers</strong><p>Accepted at AI Measurement Science at COLM (organized by Stanford AIMS), GroundLM at EMNLP, and SeT-LLM at KDD 2026.</p></div><div class="about-links"><a href="https://aims.stanford.edu/workshop">AIMS</a><a href="https://groundlm.github.io/grouplm_emnlp2026/">GroundLM</a><a href="https://secure-and-trustworthy-llm.github.io/">SeT-LLM</a></div></aside></div>
 <div class="article-end"><a href="../">← All research</a><a href="../candidate-exposure/index.html">Candidate Exposure and Abstention in Entity Linking →</a></div>
-</main><footer class="site-foot"><div class="wrap foot-inner"><span>Rajeel Ahmad Ansari</span><div class="links"><a href="mailto:rajeelansari@gmail.com">Email</a><a href="https://github.com/rajeeell">GitHub</a><a href="https://www.linkedin.com/in/rajeel-ansari/">LinkedIn</a></div></div></footer></body></html>
+</main><footer class="site-foot"><div class="wrap foot-inner"><span>Rajeel Ahmad Ansari</span><div class="links"><a href="mailto:rajeelansari@gmail.com">Email</a><a href="https://github.com/rajeeell">GitHub</a><a href="https://scholar.google.com/citations?user=lod_OEIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/rajeel-ansari/">LinkedIn</a></div></div></footer></body></html>
