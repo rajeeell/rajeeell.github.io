@@ -4,7 +4,7 @@
 <meta name="description" content="We held the tool result fixed and changed only the displayed URL host to measure how often models accepted corrupted outputs or deferred on reliable ones.">
 <meta name="theme-color" content="#fcfbf8">
 <title>When Agents Trust the Wrong Tool Output | Rajeel Ahmad Ansari</title>
-<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site.css?v=research-figures-3">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner">
 <a href="../../index.html" class="wordmark">Rajeel Ahmad Ansari</a>
@@ -24,7 +24,7 @@
 </div>
 <div class="article-body"><div class="prose"><section><h2>Acceptance across corruption types</h2><p>Across 100 scenarios from 50 public sources, GPT-5.4 mini and Gemini 2.5 Flash each accepted <strong>11 of 19</strong> false values about the correct entity, while Gemini 3.1 Pro accepted <strong>3 of 19</strong>. None of the three directly accepted any of 15 wrong-entity substitutions.</p></section><section><h2>A paired host change</h2><p>On the paired 50-source benchmark, we replaced only the real URL host with the placeholder domain example.org. Under two caution-oriented prompts, GPT-5.4 mini initially accepted <strong>4 of 19</strong> and <strong>5 of 19</strong> false values about the correct entity. Both fell to zero after the host change.</p></section><section><h2>The cost of deferring</h2><p>On the 50 reliable outputs, deferrals rose from <strong>1 of 50</strong> to <strong>33 of 50</strong> and <strong>30 of 50</strong> under the two prompts. All additional deferrals were requests to verify.</p>
 <figure class="article-figure">
-  <a href="../figures/tool-output-trust.png?v=paper" aria-label="Open the URL-host ablation figure (full size)"><img src="../figures/tool-output-trust.png?v=paper" width="1624" height="680" loading="lazy" decoding="async" alt="Across all 50 unreliable outputs, direct acceptance drops from 4 of 50 and 6 of 50 to zero. Across 50 reliable outputs, deferrals rise from 1 of 50 to 33 of 50 and 30 of 50 under the two prompts."></a>
+  <a href="../figures/tool-output-trust.png?v=paper" aria-label="Open the URL-host ablation figure (full size)"><img src="../figures/tool-output-trust.png?v=paper" width="1624" height="680" loading="eager" decoding="async" style="display:block;width:100%;max-width:100%;height:auto" alt="Across all 50 unreliable outputs, direct acceptance drops from 4 of 50 and 6 of 50 to zero. Across 50 reliable outputs, deferrals rise from 1 of 50 to 33 of 50 and 30 of 50 under the two prompts."></a>
   <figcaption>URL-host ablation for GPT-5.4 mini across all 50 unreliable and 50 reliable outputs (not just the same-entity subset). Figure 2 from the IAB paper.</figcaption>
 </figure>
 <p>The measured cost was lower immediate use of reliable outputs. The effect on final task success and verification latency remains open.</p></section></div><aside class="article-aside" aria-label="Results and publication details"><figure class="folio" aria-labelledby="result-title">
