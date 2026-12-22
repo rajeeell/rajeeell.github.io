@@ -242,6 +242,58 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .article-figure img { display: block; width: 100%; height: auto; }
 .article-figure figcaption { margin-top: .4rem; line-height: 1.4; }
 
+/* Figure overlay, opened by lightbox.js. */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+.lightbox[open] { display: grid; place-items: center; animation: lightbox-in .18s ease-out; }
+.lightbox::backdrop {
+  background: rgb(34 36 39 / .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: lightbox-in .18s ease-out;
+}
+.lightbox img {
+  /* Fit the screen; small figures may grow to 40rem. */
+  width: min(94vw, 84vh * var(--w) / var(--h), max(var(--w) * 1px, 40rem));
+  height: auto;
+  padding: clamp(.35rem, 1vw, .75rem);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / .35);
+  cursor: default;
+}
+.lightbox-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(34 36 39 / .7);
+  color: #fff;
+  font: 1.6rem/1 var(--text);
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--ink); }
+.lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+html:has(.lightbox[open]) { overflow: hidden; padding-right: var(--scrollbar, 0); }
+@keyframes lightbox-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox::backdrop { animation: none; }
+}
+
 @media (max-width: 42rem) {
   .article-body { grid-template-columns: minmax(0, 1fr); }
   .article-aside { padding-top: 1.15rem; border-top: 1px solid var(--rule); }
