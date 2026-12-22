@@ -219,6 +219,18 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .research-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .research-figure figcaption { margin-top: .4rem; line-height: 1.4; }
 
+/* Original paper figures embedded in research write-ups. */
+.article-figure { margin-block: 1rem; }
+.article-figure a {
+  display: block;
+  padding: .5rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+  cursor: zoom-in;
+}
+.article-figure img { display: block; width: 100%; height: auto; }
+.article-figure figcaption { margin-top: .4rem; line-height: 1.4; }
+
 @media (max-width: 42rem) {
   .article-body { grid-template-columns: minmax(0, 1fr); }
   .article-aside { padding-top: 1.15rem; border-top: 1px solid var(--rule); }
