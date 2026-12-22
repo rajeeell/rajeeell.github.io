@@ -4,7 +4,7 @@
 <meta name="description" content="Perplexity reached 0.81–0.91 AUROC on length-matched edits. With only one retrieved passage, its performance could fall below chance.">
 <meta name="theme-color" content="#fcfbf8">
 <title>When Does Uncertainty Measure RAG Hallucination Risk? | Rajeel Ahmad Ansari</title>
-<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../site.css?v=research-figures-3">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner">
 <a href="../../index.html" class="wordmark">Rajeel Ahmad Ansari</a>
@@ -24,7 +24,7 @@
 </div>
 <div class="article-body"><div class="prose"><section><h2>The controlled test</h2><p>Across four models and two datasets, HotpotQA and SQuAD, we compared supported answers with answers containing targeted unsupported edits. We matched answer lengths to reduce the chance that the detector was picking up on length.</p><p>Sequence-level perplexity reached <strong>0.81–0.91 AUROC</strong> in that setting. The numbers describe the controlled edit experiment.</p><p>Combining semantic drift and uncertainty reduced mean expected calibration error from <strong>0.072 to 0.035</strong>.</p></section><section><h2>What one passage changed</h2><p>A separate experiment reduced retrieval to a single passage. In two model–dataset combinations, the perplexity signal reversed, with AUROC falling below 0.50. The figure shows those settings.</p><p>Adding a second retrieved passage restored the detection signal in those two settings.</p>
 <figure class="article-figure">
-  <a href="../figures/retrieval-depth.png" aria-label="Open the retrieval-depth figure (full size)"><img src="../figures/retrieval-depth.png" width="1692" height="452" loading="lazy" decoding="async" alt="Three line charts show detection AUROC as retrieval depth increases, including the two cases where perplexity rises sharply from one to two retrieved passages."></a>
+  <a href="../figures/retrieval-depth.png" aria-label="Open the retrieval-depth figure (full size)"><img src="../figures/retrieval-depth.png" width="1692" height="452" loading="eager" decoding="async" style="display:block;width:100%;max-width:100%;height:auto" alt="Three line charts show detection AUROC as retrieval depth increases, including the two cases where perplexity rises sharply from one to two retrieved passages."></a>
   <figcaption>Retrieval-depth stress test. Figure 1 from the ICNLSP paper.</figcaption>
 </figure>
 <p>The result changes how I would use uncertainty in an evaluation. Retrieval depth and evidence quality belong in the test design because the score can behave differently when retrieval is sparse.</p></section></div><aside class="article-aside" aria-label="Results and publication details"><figure class="folio" aria-labelledby="rag-figure-title">
