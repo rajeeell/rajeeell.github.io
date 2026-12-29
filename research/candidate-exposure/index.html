@@ -18,13 +18,14 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Candidate Exposure and Abstention in Entity Linking. NeurIPS 2026 workshops, with a figure from the paper.">
+<meta property="og:image:alt" content="Candidate Exposure and Abstention in Entity Linking. EvoRobust Workshop, NeurIPS 2026, with a figure from the paper.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="citation_title" content="Candidate Exposure Changes Abstention: Auditing Construct Validity in Grounded LLM Evaluation">
+<meta name="citation_title" content="Candidate Exposure Changes Abstention: Measuring Candidate-Induced Selection and Support Verification">
 <meta name="citation_author" content="Ansari, Rajeel Ahmad">
+<meta name="citation_author" content="Gupta, Chirag">
 <meta name="citation_publication_date" content="2026">
-<meta name="citation_conference_title" content="TAE Workshop at NeurIPS 2026">
-<meta name="citation_pdf_url" content="https://openreview.net/pdf?id=VpPb637w2W">
+<meta name="citation_conference_title" content="EvoRobust Workshop at NeurIPS 2026">
+<meta name="citation_pdf_url" content="https://rajeeell.github.io/papers/candidate-exposure.pdf">
 <script src="../../lightbox.js?v=1" defer></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner">
@@ -40,25 +41,25 @@
 <div class="article-top"><a class="crumb" href="../">← All research</a>
 <h1>Candidate Exposure and Abstention in Entity Linking</h1>
 <p class="standfirst">Holding the query fixed, we tested whether the entities shown to a model change its willingness to abstain.</p>
-<p class="credit">TAE paper and expanded EvoRobust paper · NeurIPS 2026 workshops</p>
-<div class="paper-actions"><a href="https://openreview.net/forum?id=VpPb637w2W" class="action">Read the TAE paper ↗</a><a href="../bib/candidate-exposure-tae.bib" class="copy-bib">Copy TAE BibTeX</a></div>
+<p class="credit">Rajeel Ahmad Ansari and Chirag Gupta · EvoRobust workshop at NeurIPS 2026</p>
+<div class="paper-actions"><a href="../../papers/candidate-exposure.pdf" class="action">Read the paper <span class="file-type">PDF</span></a><a href="../bib/candidate-exposure-evorobust.bib" class="copy-bib">Copy BibTeX</a></div>
 </div>
 <div class="article-body"><div class="prose">
 <section>
   <h2>Changing the candidate list</h2>
-  <p>In selective entity linking, a system should abstain when it finds no supported entity. The TAE study held each query fixed and compared retrieved candidates with alternatives including random candidates.</p>
+  <p>In selective entity linking, a system should abstain when it finds no supported entity. We held each query fixed and compared retrieved candidates with alternatives including random candidates.</p>
   <p>For GPT-OSS 20B on benchmark-NIL queries, the retrieved lists increased entity selection by <strong>6.3 percentage points on Beauty</strong> and <strong>10.7 on ESCI</strong> relative to random lists.</p>
 
-  <p>The TAE study also separated candidate proposal from acceptance: an explicit support gate checks whether the query supports the proposed entity.</p>
+  <p>We also separated candidate proposal from acceptance: an explicit support gate checks whether the query supports the proposed entity.</p>
   <figure class="article-figure">
-  <a href="../figures/candidate-exposure.png?v=paper" aria-label="Open the support-verification diagram (full size)"><img src="../figures/candidate-exposure.png?v=paper" width="1176" height="648" loading="eager" decoding="async" style="display:block;width:100%;max-width:100%;height:auto" alt="The candidate list and input inform the proposal. A separate support gate checks the proposal against the input before the system accepts or abstains."></a>
-  <figcaption>Candidate proposal and support verification. Figure 1 from the TAE paper.</figcaption>
+  <a href="../figures/candidate-exposure.png?v=evorobust" aria-label="Open the support-verification diagram (full size)"><img src="../figures/candidate-exposure.png?v=evorobust" width="1610" height="851" loading="eager" decoding="async" style="display:block;width:100%;max-width:100%;height:auto" alt="The candidate list and input inform the proposal. A separate support gate checks the proposal against the input before the system accepts or abstains."></a>
+  <figcaption>Candidate proposal and support verification. Figure 1 from the EvoRobust paper.</figcaption>
 </figure>
 
 </section>
 <section id="expanded-study">
-  <h2>Testing the effect beyond the first setup</h2>
-  <p>The EvoRobust study added hard negatives matched for lexical and semantic similarity, list-size controls, and transfer tests on Wikipedia and French and German historical news. Compared with those hard negatives, retrieved candidates raised entity selection on benchmark-NIL queries by <strong>5.0 percentage points on Beauty</strong> and <strong>9.7 on ESCI</strong>.</p>
+  <h2>Testing the effect against harder controls</h2>
+  <p>We then added hard negatives matched for lexical and semantic similarity, list-size controls, and transfer tests on Wikipedia and French and German historical news. Compared with those hard negatives, retrieved candidates raised entity selection on benchmark-NIL queries by <strong>5.0 percentage points on Beauty</strong> and <strong>9.7 on ESCI</strong>.</p>
   <p>The exposure effect transferred to English Wikipedia for both GPT-OSS models and Mistral Small 3.1 24B, and to French and German historical news for GPT-OSS 20B.</p>
   <p>We also tested Structured Support Verification. On a separate held-out product-search test across three verifier models, it retained <strong>87.7–92.0%</strong> of gold proposals and rejected <strong>85.3–86.3%</strong> of plausible same-query alternatives.</p>
 </section>
@@ -67,6 +68,6 @@
 <table class="figure-table"><thead><tr><th scope="col">Dataset</th><th scope="col">Change in selection</th></tr></thead>
 <tbody><tr><td>Beauty</td><td>+6.3 pp</td></tr><tr><td>ESCI</td><td>+10.7 pp</td></tr></tbody></table>
 <figcaption>GPT-OSS 20B. Matched comparison with the query held fixed.</figcaption>
-</figure><div class="publication"><strong>Candidate Exposure Changes Abstention: Auditing Construct Validity in Grounded LLM Evaluation</strong><p>Rajeel Ahmad Ansari · TAE at NeurIPS 2026 · Accepted paper</p><a href="https://openreview.net/forum?id=VpPb637w2W" class="quiet-link">OpenReview ↗</a></div><div class="publication"><strong>Candidate Exposure Changes Abstention: Measuring Candidate-Induced Selection and Support Verification</strong><p>Rajeel Ahmad Ansari and Chirag Gupta · EvoRobust at NeurIPS 2026 · Accepted paper</p><a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/EvoRobust" class="quiet-link">Workshop listing ↗</a> · <a href="../bib/candidate-exposure-evorobust.bib" class="copy-bib quiet-link">Copy EvoRobust BibTeX</a></div></aside></div>
+</figure><div class="publication"><strong>Candidate Exposure Changes Abstention: Measuring Candidate-Induced Selection and Support Verification</strong><p>Rajeel Ahmad Ansari and Chirag Gupta · EvoRobust at NeurIPS 2026 · Accepted paper</p><a href="../../papers/candidate-exposure.pdf" class="quiet-link">PDF</a> · <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/EvoRobust" class="quiet-link">Workshop listing ↗</a></div><div class="publication"><strong>Related workshop paper</strong><p>Candidate Exposure Changes Abstention: Auditing Construct Validity in Grounded LLM Evaluation. Rajeel Ahmad Ansari. Accepted at TAE, NeurIPS 2026.</p><a href="https://openreview.net/forum?id=VpPb637w2W" class="quiet-link">OpenReview ↗</a> · <a href="../bib/candidate-exposure-tae.bib" class="copy-bib quiet-link">Copy TAE BibTeX</a></div></aside></div>
 <div class="article-end"><a href="../">← All research</a><a href="../tool-output-trust/index.html">When Agents Trust the Wrong Tool Output →</a></div>
 </main><footer class="site-foot"><div class="wrap foot-inner"><span>Rajeel Ahmad Ansari</span><div class="links"><a href="mailto:rajeelansari@gmail.com">Email</a><a href="https://github.com/rajeeell">GitHub</a><a href="https://scholar.google.com/citations?user=lod_OEIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/rajeel-ansari/">LinkedIn</a></div></div></footer></body></html>
